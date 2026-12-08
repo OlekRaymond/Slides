@@ -1,6 +1,6 @@
 
 
-# Philosophy of Preconditions
+# Moral Philosophy of Preconditions
 
 ---
 
@@ -9,6 +9,12 @@ Take 3 preconditions for 3 different functions:
 - The input list is sorted
 - The input list is of size 3 or greater
 - The number 3 is somewhere in the list
+
+[//]: # (Vertical slide)
+
+You can do one of two things:
+- Exit in error
+- Attempt to continue
 
 ---
 
@@ -34,7 +40,7 @@ Would I want to live in a world where someone doesn't check their preconditions?
 What would the world be like if no one checks their preconditions?
 <!-- .element: class="fragment" -->
 
-So every function should check preconditions!
+So every function should check preconditions! Both for them and those they call.
 <!-- .element: class="fragment" -->
 
 [//]: # (Vertical slide)
@@ -64,6 +70,9 @@ People only have friends to gain favour.
 I will only ever assert my own preconditions as others will only ever assert their preconditions.
 
 My function looks out for it's self and expects all others to do the same
+<!-- .element: class="fragment" -->
+
+My function does not check the preconditions of functions it calls, that's not on me
 <!-- .element: class="fragment" -->
 
 ---
