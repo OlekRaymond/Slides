@@ -477,8 +477,20 @@ def main() -> None:
 
     arg_parser.add_argument("-v", "--version", action="version", version="BuildSlides 0.0.0")
     args = arg_parser.parse_args()
+    
+    if not args.input_files:
+        print("No input files found.")
+        return
 
     input_files:set[str] = {f for f in args.input_files if os.path.isfile(f) and (f not in args.ignore)}
+    if not input_files:
+        for f in args.input_files:
+            if not os.path.isfile(f):
+                print(f"File {f} does not exist, ignoring")
+            elif f in args.ignore:
+                print(f"File {f} is ignored, ignoring")
+        print("No valid input files found.")
+        return
     # If we have an index we might have to write it again (more files) or not (rebuilding some files but not all)
     if not args.no_index:
         create_contents_index(input_files)
